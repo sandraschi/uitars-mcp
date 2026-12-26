@@ -50,6 +50,11 @@ export function Sidebar() {
     nav: { flex: 1, padding: '8px' },
     item: {
       display: 'flex',
+      width: '100%',
+      background: 'none',
+      border: 'none',
+      fontFamily: 'inherit',
+      textAlign: 'left' as const,
       alignItems: 'center',
       gap: 10,
       padding: '8px 10px',
@@ -72,6 +77,7 @@ export function Sidebar() {
       <div style={s.header}>
         {!collapsed && <div style={s.logo}>UI-TARS</div>}
         <button
+          type='button'
           style={s.toggle}
           onClick={() => setCollapsed(!collapsed)}
           title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
@@ -82,7 +88,8 @@ export function Sidebar() {
       </div>
       <nav style={s.nav}>
         {NAV.map((item) => (
-          <div
+          <button
+            type='button'
             key={item.id}
             style={{ ...s.item, ...(page === item.id ? s.itemActive : {}) }}
             onClick={() => navigate(item.id as typeof page)}
@@ -90,7 +97,7 @@ export function Sidebar() {
           >
             <span style={s.icon}>{item.icon}</span>
             {!collapsed && <span style={s.label}>{item.label}</span>}
-          </div>
+          </button>
         ))}
       </nav>
     </aside>

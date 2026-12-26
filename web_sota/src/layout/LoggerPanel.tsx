@@ -12,6 +12,7 @@ export function LoggerPanel() {
   const [autoScroll, setAutoScroll] = useState(true);
   const bottomRef = useRef<HTMLDivElement>(null);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: logs is the intentional trigger (scroll on new entry).
   useEffect(() => {
     if (autoScroll && bottomRef.current) {
       bottomRef.current.scrollIntoView({ behavior: 'smooth' });
@@ -25,6 +26,7 @@ export function LoggerPanel() {
     ]);
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: register once on mount; addLog only uses the state setter.
   useEffect(() => {
     (window as any).__uitarsLog = addLog;
     addLog('Logger ready');
@@ -55,6 +57,11 @@ export function LoggerPanel() {
     },
     header: {
       height: 28,
+      width: '100%',
+      borderTop: 'none',
+      borderLeft: 'none',
+      borderRight: 'none',
+      fontFamily: 'inherit',
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'space-between',
@@ -70,10 +77,16 @@ export function LoggerPanel() {
 
   return (
     <div style={s.panel}>
-      <div style={s.header} onClick={() => setExpanded(!expanded)} title='Toggle logger'>
+      <button
+        type='button'
+        style={s.header}
+        onClick={() => setExpanded(!expanded)}
+        aria-expanded={expanded}
+        title='Toggle logger'
+      >
         <span style={s.headerText}>Logger - {logs.length} entries</span>
         <span style={{ fontSize: 10, color: '#484f58' }}>{expanded ? '▼' : '▲'}</span>
-      </div>
+      </button>
       <div
         style={s.body}
         onScroll={(e) => {
@@ -82,7 +95,11 @@ export function LoggerPanel() {
         }}
       >
         {logs.map((l, i) => (
-          <div key={i} style={s.line}>
+          <div
+            // biome-ignore lint/suspicious/noArrayIndexKey: display-only list, items have no id and are never reordered.
+            key={i}
+            style={s.line}
+          >
             <span style={{ color: '#484f58' }}>{l.ts}</span>{' '}
             <span style={{ color: levelColor(l.level) }}>{l.msg}</span>
           </div>

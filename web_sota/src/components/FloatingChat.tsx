@@ -56,6 +56,7 @@ export default function FloatingChat() {
     }
   }, [chat]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: load the model list once on mount; model is only the saved default.
   useEffect(() => {
     fetch(API_BASE + '/api/llm/providers')
       .then((r) => r.json())
@@ -76,6 +77,7 @@ export default function FloatingChat() {
       .catch(() => {});
   }, []);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: chat is the intentional trigger (scroll on new message).
   useEffect(() => {
     if (open) bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [chat, open]);
@@ -181,6 +183,7 @@ export default function FloatingChat() {
                 </select>
               )}
               <button
+                type='button'
                 onClick={() => setOpen(false)}
                 className='text-slate-500 hover:text-slate-300 text-lg leading-none'
               >
@@ -198,6 +201,7 @@ export default function FloatingChat() {
                 >
                   {EXAMPLES.map((ex) => (
                     <button
+                      type='button'
                       key={ex}
                       onClick={() => {
                         setInput(ex);
@@ -212,6 +216,7 @@ export default function FloatingChat() {
             )}
             {chat.map((msg, i) => (
               <div
+                // biome-ignore lint/suspicious/noArrayIndexKey: display-only list, items have no id and are never reordered.
                 key={i}
                 className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
               >
@@ -240,6 +245,7 @@ export default function FloatingChat() {
                 data-testid='floating-chat-input'
               />
               <button
+                type='button'
                 onClick={handleSend}
                 disabled={loading || !input.trim()}
                 className='bg-cyan-700 hover:bg-cyan-600 disabled:bg-slate-700 text-white px-3 py-2 rounded-lg text-sm font-medium'
@@ -250,12 +256,14 @@ export default function FloatingChat() {
             </div>
             <div className='flex justify-end gap-1.5'>
               <button
+                type='button'
                 onClick={handleExport}
                 disabled={chat.length === 0}
                 className='text-slate-500 hover:text-slate-300 disabled:text-slate-700 text-xs px-1.5 py-1 rounded'
                 title='Export chat'
               >
                 <svg
+                  aria-hidden='true'
                   xmlns='http://www.w3.org/2000/svg'
                   width='14'
                   height='14'
@@ -272,6 +280,7 @@ export default function FloatingChat() {
                 </svg>
               </button>
               <button
+                type='button'
                 onClick={handleClear}
                 disabled={chat.length === 0}
                 className='text-slate-500 hover:text-slate-300 disabled:text-slate-700 text-xs px-1.5 py-1 rounded'
@@ -279,6 +288,7 @@ export default function FloatingChat() {
                 data-testid='floating-chat-clear'
               >
                 <svg
+                  aria-hidden='true'
                   xmlns='http://www.w3.org/2000/svg'
                   width='14'
                   height='14'
@@ -298,11 +308,13 @@ export default function FloatingChat() {
         </div>
       ) : (
         <button
+          type='button'
           onClick={() => setOpen(true)}
           className='h-12 w-12 rounded-full bg-cyan-700 hover:bg-cyan-600 shadow-xl flex items-center justify-center text-white text-xl transition-colors'
           title='Open chat'
         >
           <svg
+            aria-hidden='true'
             xmlns='http://www.w3.org/2000/svg'
             width='22'
             height='22'

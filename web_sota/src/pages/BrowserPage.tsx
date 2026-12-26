@@ -114,6 +114,7 @@ export function BrowserPage() {
             disabled={running}
           />
           <button
+            type='button'
             style={s.btn(running || !url.trim())}
             onClick={navigate}
             disabled={running || !url.trim()}
@@ -148,6 +149,7 @@ export function BrowserPage() {
             disabled={running}
           />
           <button
+            type='button'
             style={s.btn(running || !task.trim())}
             onClick={execute}
             disabled={running || !task.trim()}

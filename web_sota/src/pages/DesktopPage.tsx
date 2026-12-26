@@ -22,6 +22,7 @@ export function DesktopPage() {
     }
   };
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: callApi uses no state or props, so the first closure stays valid.
   const refreshShot = useCallback(async () => {
     try {
       const d = await callApi('/api/screenshot');
@@ -115,6 +116,7 @@ export function DesktopPage() {
             disabled={running}
           />
           <button
+            type='button'
             style={s.btn(running || !task.trim())}
             onClick={execute}
             disabled={running || !task.trim()}

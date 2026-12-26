@@ -18,6 +18,12 @@ function Card({ title, desc, page, icon }: CardProps) {
       borderRadius: 8,
       padding: 20,
       cursor: 'pointer',
+      display: 'flex',
+      flexDirection: 'column' as const,
+      justifyContent: 'flex-start',
+      color: 'inherit',
+      fontFamily: 'inherit',
+      textAlign: 'left' as const,
       transition: 'border-color 0.2s, transform 0.15s',
     },
     icon: { fontSize: 24, marginBottom: 10 },
@@ -26,7 +32,8 @@ function Card({ title, desc, page, icon }: CardProps) {
   };
 
   return (
-    <div
+    <button
+      type='button'
       style={s.card}
       onClick={() => navigate(page as any)}
       onMouseEnter={(e) => {
@@ -36,10 +43,10 @@ function Card({ title, desc, page, icon }: CardProps) {
         (e.currentTarget as HTMLElement).style.borderColor = '#21262d';
       }}
     >
-      <div style={s.icon}>{icon}</div>
-      <div style={s.title}>{title}</div>
-      <div style={s.desc}>{desc}</div>
-    </div>
+      <span style={s.icon}>{icon}</span>
+      <span style={s.title}>{title}</span>
+      <span style={s.desc}>{desc}</span>
+    </button>
   );
 }
 
