@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
-type Page = 'home' | 'desktop' | 'browser' | 'demo' | 'help';
+const PAGES = ['home', 'desktop', 'browser', 'demo', 'help', 'logs'] as const;
+type Page = (typeof PAGES)[number];
 
 interface RouterCtx {
   page: Page;
@@ -16,13 +17,13 @@ export function useRouter() {
 export function HashRouter({ children }: { children: React.ReactNode }) {
   const [page, setPage] = useState<Page>(() => {
     const hash = window.location.hash.replace('#/', '') as Page;
-    return hash && ['home', 'desktop', 'browser', 'demo', 'help'].includes(hash) ? hash : 'home';
+    return hash && PAGES.includes(hash) ? hash : 'home';
   });
 
   useEffect(() => {
     const onHash = () => {
       const hash = window.location.hash.replace('#/', '') as Page;
-      if (['home', 'desktop', 'browser', 'demo', 'help'].includes(hash)) {
+      if (PAGES.includes(hash)) {
         setPage(hash);
       }
     };
