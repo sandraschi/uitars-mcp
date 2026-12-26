@@ -53,7 +53,7 @@ jobs:
         run: npm ci
 
       - name: Lint with biome
-        run: npx @biomejs/biome check .
+        run: npm run biome:ci
 
       - name: Type check
         run: npx tsc -b --noEmit

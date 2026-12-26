@@ -54,7 +54,7 @@ fmt:
 
 # Format frontend
 fmt-web:
-    cd web_sota; npx biome format --write src/
+    cd web_sota; npx --no-install biome format --write src/
 
 # --- Build ---
 

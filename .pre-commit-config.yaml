@@ -6,9 +6,11 @@ repos:
         args: [--fix]
       - id: ruff-format
 
-  - repo: https://github.com/biomejs/pre-commit
-    rev: v0.16.0
+  - repo: local
     hooks:
-      - id: biome-format
-        additional_dependencies: ["@biomejs/biome@1.9.4"]
+      - id: biome-check
+        name: Biome check (frontend)
+        entry: npm --prefix web_sota run biome:ci
+        language: system
         files: ^web_sota/
+        pass_filenames: false
